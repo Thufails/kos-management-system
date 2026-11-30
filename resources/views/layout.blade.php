@@ -17,6 +17,7 @@
       --paper: #ffffff;
       --bg: #f5f6f0;
       --brand: #849b83;
+      --accent: #d98952;
       --olive: #46594b;
       --active: #dfe8d9;
       --side: 248px;
@@ -53,7 +54,7 @@
     button:focus-visible,
     a:focus-visible,
     summary:focus-visible {
-      outline: 3px solid var(--brand);
+      outline: 3px solid var(--accent);
     }
     button,
     select,
@@ -85,12 +86,12 @@
       margin: 0 8px 30px;
     }
     .brand b {
-      color: #dfe8d9;
+      color: #f3b27d;
     }
     .brand-mark {
       width: 40px;
       height: 40px;
-      background: var(--active);
+      background: var(--accent);
       border-radius: 12px;
       display: grid;
       place-items: center;
@@ -266,8 +267,8 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      border: 1px solid var(--brand);
-      background: var(--brand);
+      border: 1px solid var(--accent);
+      background: var(--accent);
       color: #24352a;
       border-radius: 9px;
       padding: 9px 15px;
@@ -450,9 +451,9 @@
       color: var(--olive);
     }
     .entry button {
-      background: var(--brand);
+      background: var(--accent);
       color: #24352a;
-      border-color: var(--brand);
+      border-color: var(--accent);
     }
     .pages {
       display: flex;

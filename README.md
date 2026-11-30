@@ -1,58 +1,159 @@
+<div align="center">
+
+<img src="public/favicon.svg" alt="Logo Kos Griya Adem" width="84" />
+
 # Kos Griya Adem
 
-Aplikasi administrasi kos 22 kamar dengan PHP Laravel 12, Blade, MySQL dan ekspor Excel. Nomor 01–02 bertipe AC dengan tarif Rp1.200.000 per bulan. Nomor 03–22 bertipe Non-AC dengan tarif Rp650.000 per bulan. Seluruh kamar mulai kosong. Pengelola pertama membuat akun melalui halaman registrasi.
+**Sistem pengelolaan rumah kos yang sederhana, tertata, dan mudah digunakan.**
 
-## Jalankan di komputer
+![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)
+![Database](https://img.shields.io/badge/Database-MySQL%20%7C%20MariaDB-4479A1?logo=mysql&logoColor=white)
+![UI](https://img.shields.io/badge/UI-Blade%20%7C%20Sage%20%26%20Ivory-849B83)
 
-Gunakan PHP 8.4.1 atau yang lebih baru dalam seri 8.4, Composer 2, MySQL 8 atau MariaDB 10.6+, serta ekstensi PDO MySQL, mbstring, XML/DOM, fileinfo, GD, ZIP dan OpenSSL. Dependensi dikunci di composer.lock. Tidak ada build JavaScript atau instalasi npm.
+</div>
 
-Ekstrak ZIP, buka terminal di direktori yang memuat artisan, lalu jalankan perintah berikut. Sintaks ini juga dapat dijalankan di PowerShell.
+Kos Griya Adem membantu pengelola mencatat kamar dan penghuni, menerbitkan tagihan, merekam pembayaran, mencetak bukti transaksi, serta melihat laporan operasional. Aplikasi menggunakan Laravel dan Blade dengan database MySQL atau MariaDB.
 
-```sh
+## Daftar isi
+
+- [Fitur](#fitur)
+- [Teknologi](#teknologi)
+- [Menjalankan aplikasi](#menjalankan-aplikasi)
+- [Peran pengguna](#peran-pengguna)
+- [Aturan operasional](#aturan-operasional)
+- [Dokumentasi](#dokumentasi)
+- [Catatan pengembangan](#catatan-pengembangan)
+
+## Fitur
+
+| Area | Kemampuan |
+| --- | --- |
+| Dashboard | Ringkasan kamar, penghuni, pendapatan, tagihan, dan tunggakan pada periode pilihan. |
+| Kamar dan tarif | Kelola kamar, tipe kamar, tarif berjalan, dan riwayat tarif. Daftar kamar diurutkan mulai nomor 01. |
+| Penghuni | Catat penghuni, penempatan kamar, perpindahan, dan tanggal keluar. |
+| Tagihan | Terbitkan tagihan per periode secara manual dan pantau status pembayaran. |
+| Pembayaran | Catat pembayaran penuh atau sebagian, koreksi atau batalkan transaksi dengan jejak audit. |
+| Bukti pembayaran | Buka halaman bukti transaksi dan gunakan fitur cetak atau simpan sebagai PDF di browser. |
+| Laporan | Tinjau dan ekspor laporan penghuni, pembayaran bulanan, keuangan, serta riwayat transaksi ke XLSX. |
+| Cadangan | Buat, unduh, dan pulihkan cadangan terenkripsi melalui halaman aplikasi sesuai hak akses. |
+| Akun dan audit | Login, pendaftaran pengelola pertama, undangan pengguna, pengaturan profil, dan pencatatan aktivitas. |
+
+Antarmuka menggunakan identitas **Kos Griya Adem** dengan palet sage dan ivory.
+Warna jingga hangat `#D98952` menjadi aksen pada penanda merek dan tombol aksi utama.
+
+## Teknologi
+
+- PHP 8.2 atau lebih baru
+- Laravel 12
+- MySQL 8 atau MariaDB 10.6 atau lebih baru
+- PHP PDO MySQL dan ekstensi PHP yang dibutuhkan Laravel
+- Composer
+- Browser modern
+
+Halaman dirender di server menggunakan Blade. Tidak diperlukan `npm install`, `npm run dev`, ataupun Node.js untuk menjalankan antarmuka saat ini.
+
+## Menjalankan aplikasi
+
+Contoh berikut menggunakan PowerShell dan MySQL lokal.
+
+### 1. Pasang dependensi
+
+```powershell
 composer install
-php -r "file_exists('.env') || copy('.env.example', '.env');"
+```
+
+### 2. Siapkan konfigurasi
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Buka `.env`, lalu isi koneksi database MySQL yang benar. Contoh bawaan:
+
+```dotenv
+APP_NAME="Kos Griya Adem"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=kos_management
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Buat database kosong terlebih dahulu, misalnya dari MySQL client:
+
+```sql
+CREATE DATABASE kos_management
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+```
+
+Jika nama database atau kredensial berbeda, sesuaikan `.env` dengan pengaturan MySQL di komputer Anda.
+
+### 3. Buat application key dan jalankan migrasi
+
+```powershell
 php artisan key:generate
 php artisan migrate
+```
+
+Migrasi membuat tabel aplikasi dan data awal operasional. Jalankan migrasi pada database yang benar. Jika tabel sudah ada tetapi status migrasi tidak sesuai, periksa database dan tabel `migrations` terlebih dahulu. `php artisan migrate:fresh` menghapus seluruh tabel dan data; gunakan hanya untuk database pengembangan yang memang boleh dikosongkan.
+
+### 4. Buat akun dan mulai aplikasi
+
+Jalankan server lokal:
+
+```powershell
 php artisan serve
 ```
 
-Buka http://127.0.0.1:8000/daftar untuk membuat akun pengelola pertama. Akun langsung aktif dan masuk setelah registrasi berhasil. Pendaftaran publik hanya tersedia sebelum akun pertama dibuat. Jalankan key:generate hanya pada instalasi baru. Kunci aplikasi yang sama diperlukan untuk membuka arsip cadangan kelak.
+Buka `http://127.0.0.1:8000/daftar` untuk membuat akun **Pengelola pertama**. Akun ini langsung aktif dan masuk ke aplikasi. Setelah akun pertama dibuat, pendaftaran publik ditutup. Selanjutnya masuk lewat `/login`.
 
-Buat database MySQL (default `.env.example`: `kos_management`) dan sesuaikan `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, serta `DB_PASSWORD` sebelum menjalankan migrasi. Pastikan pengguna MySQL memiliki izin membuat tabel, indeks, dan foreign key pada database tersebut.
+Perintah `php artisan kos:admin` bersifat opsional, hanya untuk instalasi yang membutuhkan akun Super Admin.
 
-## Operasional pertama
+## Peran pengguna
 
-1. Buka **Pengaturan** untuk nama kos, kontak, hari penerbitan, jatuh tempo dan metode bayar. Hari 29–31 dibatasi ke hari terakhir pada bulan yang lebih pendek.
-2. Buka **Data Penghuni → Tambah penghuni**. Isi tanggal masuk sebenarnya dan pilih kamar. Entri tanggal lama dapat menerbitkan tagihan untuk beberapa bulan sekaligus.
-3. Di **Pembayaran**, pilih **Lunasi** atau detail tagihan. Periksa nominal, tanggal, dan metode, lalu simpan. Setiap cicilan, koreksi dan pembatalan muncul dalam riwayat. Bukti dapat dicetak atau disimpan sebagai PDF dari dialog cetak browser.
-4. Buka **Laporan & Ekspor** untuk data penghuni, pembayaran bulanan, keuangan dan riwayat transaksi. Rekap pembayaran dapat ditelusuri ke transaksi sumber.
-5. Untuk mengakses cadangan, buka **Pengaturan → Kelola backup dan pemulihan**. Uji pemulihan lebih dahulu pada salinan instalasi dengan APP_KEY dan versi skema yang sama.
+| Peran | Ringkasan akses |
+| --- | --- |
+| Pengelola | Mengelola kamar dan penghuni, tagihan dan pembayaran, laporan, pengaturan, serta membuat cadangan. |
+| Super Admin | Akses operasional dan fitur administrasi pengguna, audit aktivitas, serta tindakan khusus yang dibatasi aplikasi. Dibutuhkan untuk memulihkan cadangan. |
+| Viewer | Melihat informasi operasional tanpa melakukan perubahan. |
 
-## Tagihan dan jadwal
+## Aturan operasional
 
-Satu periode adalah satu bulan kalender. Aplikasi mengenakan satu sewa bulanan penuh per penghuni per periode, termasuk saat penghuni masuk di tengah bulan. Tanggal keluar mengakhiri masa huni pada awal tanggal tersebut. Perpindahan pada bulan yang sama mempertahankan tagihan yang sudah diterbitkan. Jika tagihan belum terbentuk, sistem memilih masa huni pada hari penerbitan atau masa huni yang relevan dalam bulan itu, lalu mengambil tarif efektif dari riwayat. Perubahan pengaturan berlaku untuk penerbitan selanjutnya. Super Admin juga dapat mengubah jatuh tempo satu tagihan di halaman detailnya.
+- Tagihan tidak diterbitkan otomatis. Pengelola menerbitkannya dari halaman **Tagihan & Tunggakan** saat diperlukan.
+- Dashboard dan daftar tagihan menampilkan kondisi tagihan yang sudah diterbitkan; keduanya tidak membuat tagihan baru.
+- Pengingat tunggakan tampil di aplikasi berdasarkan tagihan yang belum lunas.
+- Pembuatan cadangan juga dilakukan manual dari **Pengaturan → Kelola backup dan pemulihan**. Tidak ada scheduler atau proses backup harian otomatis yang harus dijalankan.
+- Cadangan dienkripsi menggunakan `APP_KEY`. Simpan kunci aplikasi dan file cadangan dengan aman. Pemulihan harus menggunakan akun Super Admin aktif yang juga tercatat di dalam cadangan.
+- Pemulihan memerlukan struktur/skema database yang cocok dengan versi aplikasi.
+- Email SMTP perlu dikonfigurasi untuk undangan akun dan pemulihan kata sandi. Pendaftaran pengelola pertama tidak membutuhkan email.
+- Bukti pembayaran tersedia dari detail transaksi; gunakan tombol cetak browser untuk mencetak atau menyimpannya sebagai PDF.
 
-Tagihan diterbitkan secara manual dari halaman **Tagihan → Terbitkan tagihan**. Dashboard menampilkan notifikasi untuk tagihan yang belum lunas dan sudah melewati jatuh tempo. Cadangan database juga dibuat manual dari **Pengaturan → Kelola backup dan pemulihan**. Scheduler dan cron tidak perlu dijalankan.
+## Dokumentasi
 
-## Hosting PHP dan email
+- [Dokumen arsitektur dan skema data](docs/ARSITEKTUR.md)
+- [Product Requirements Document (PRD)](docs/PRD_Kos_Griya_Adem.docx)
+- [Panduan operasional](docs/Panduan_Operasional_Kos_Griya_Adem.docx)
+- [Log perubahan proyek](AGENT.md)
 
-Gunakan PHP-FPM dengan Nginx, Apache atau cPanel yang mendukung PHP 8.4, Composer, MySQL 8 atau MariaDB 10.6+ dan cron. Arahkan document root ke direktori **public/**. Sediakan izin tulis untuk storage dan bootstrap/cache serta database MySQL yang persisten. Tempatkan variabel lingkungan hanya pada server. Set APP_ENV=production, APP_DEBUG=false, APP_URL ke URL HTTPS sendiri, dan SESSION_SECURE_COOKIE=true.
+## Catatan pengembangan
 
-Jalankan `composer install --no-dev --optimize-autoloader`, buat file .env dan database untuk instalasi baru, lalu jalankan migrasi dengan `php artisan migrate --force`. Setelah konfigurasi selesai, jalankan `php artisan config:cache`. Untuk pembaruan source, buat backup, pertahankan .env dan database, pasang dependensi sesuai lockfile, terapkan migrasi dan perbarui cache.
+Untuk melihat rute aplikasi:
 
-Konfigurasikan MAIL_MAILER=smtp, MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD, MAIL_FROM_ADDRESS dan MAIL_SCHEME sesuai penyedia. APP_URL digunakan untuk tautan email. Registrasi pengelola pertama tidak memerlukan email. Fitur undangan dan pemulihan kata sandi melalui email memerlukan pengirim yang sudah dikonfigurasi.
-
-KOS_BACKUP_PATH menerima path absolut ke direktori privat. Pada produksi arahkan ke volume cadangan terpisah dari disk database. Default lokal adalah storage/app/private/backups. Buat cadangan manual secara berkala sesuai kebutuhan. Konfigurasikan batas upload PHP dan web server jika perlu memulihkan arsip berukuran besar. Aplikasi membatasi arsip hingga 64 MiB. Jaga salinan APP_KEY di tempat aman terpisah.
-
-## Pengujian dan pengembangan
-
-```sh
-php artisan test
-php tests/integration/backup.php
+```powershell
+php artisan route:list
 ```
 
-Pengujian memakai database terisolasi, transport email uji dan direktori backup sementara. Pengujian mencakup render halaman, konfigurasi awal kamar, perpindahan, penutupan masa huni, tarif historis, idempotensi dan koreksi pembayaran, pembatasan akses, undangan, reset kata sandi, pembacaan empat workbook dan pemulihan backup. Pengiriman email ke inbox sungguhan dan uptime cron diverifikasi setelah hosting tersedia.
+Untuk menjalankan rangkaian pengujian yang tersedia:
 
-[Arsitektur, ERD dan skema](docs/ARSITEKTUR.md)
+```powershell
+php artisan test
+```
 
-Simpan source, migrasi dan composer.lock di repositori Git privat. Pertahankan dokumen dan tes bersama perubahan fitur. File .env, database operasional, arsip dan dependensi terpasang dikecualikan dari Git.
+Sebelum menjalankan migrasi pada instalasi yang sudah memiliki data, buat cadangan dan baca [panduan operasional](docs/Panduan_Operasional_Kos_Griya_Adem.docx). Migrasi penggantian nama bawaan ke **Kos Griya Adem** hanya memperbarui nilai `kos_name` jika nilainya masih persis nama default lama.

@@ -25,3 +25,5 @@ Thumbs.db
 
 /database/*.sqlite*
 /storage/app/private/backups/
+*.docx
+docs/.build_docs.py

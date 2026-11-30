@@ -41,7 +41,7 @@
       letter-spacing: -1.9px;
     }
     .brand b {
-      color: #dfe8d9;
+      color: #f3b27d;
     }
     .identity small {
       font-size: 15px;
@@ -72,6 +72,9 @@
     }
     .entry button {
       margin-top: 8px;
+      background: #d98952;
+      border-color: #d98952;
+      color: #26332a;
     }
     .links {
       display: flex;
@@ -134,9 +137,9 @@
       color: #365036;
     }
     .entry button {
-      background: #849b83;
+      background: #d98952;
       color: #26332a;
-      border-color: #849b83;
+      border-color: #d98952;
     }
     .pages {
       display: flex;
