@@ -39,12 +39,9 @@ return new class extends Migration {
                 ->restrictOnDelete();
             $table->date('start_date');
             $table->date('end_date')->nullable();
-            $table->index(['room_id', 'start_date']);
-            $table->index(['tenant_id', 'start_date']);
-        });
-        // Generated nullable keys preserve the partial-unique-index rule on MySQL:
-        // only active records have a non-null key, and MySQL allows multiple NULLs.
-        Schema::table('room_occupancies', function (Blueprint $table) {
+            // TiDB rejects adding stored generated columns with ALTER TABLE.
+            // Define them during CREATE TABLE so the migration works on both
+            // MySQL and TiDB's MySQL-compatible server.
             $table
                 ->unsignedBigInteger('active_room_id')
                 ->nullable()
@@ -57,6 +54,8 @@ return new class extends Migration {
                 ->storedAs(
                     'CASE WHEN end_date IS NULL THEN tenant_id ELSE NULL END',
                 );
+            $table->index(['room_id', 'start_date']);
+            $table->index(['tenant_id', 'start_date']);
             $table->unique('active_room_id', 'occupancy_active_room');
             $table->unique('active_tenant_id', 'occupancy_active_tenant');
         });
