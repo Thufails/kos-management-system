@@ -11,14 +11,21 @@ class TenantController extends Controller
 {
     public function index(Request $request)
     {
+        $latestOccupancy = DB::table('room_occupancies')
+            ->selectRaw('tenant_id, MAX(id) as occupancy_id')
+            ->groupBy('tenant_id');
+
         $query = DB::table('tenants as t')
+            ->leftJoinSub(
+                $latestOccupancy,
+                'latest_o',
+                fn($join) => $join->on('latest_o.tenant_id', '=', 't.id'),
+            )
             ->leftJoin(
                 'room_occupancies as o',
-                fn($j) => $j
-                    ->on('o.tenant_id', '=', 't.id')
-                    ->whereRaw(
-                        'o.id = (SELECT MAX(h.id) FROM room_occupancies h WHERE h.tenant_id = t.id)',
-                    ),
+                'o.id',
+                '=',
+                'latest_o.occupancy_id',
             )
             ->leftJoin('rooms as r', 'r.id', '=', 'o.room_id')
             ->select('t.*', 'r.number', 'r.type', 'r.rate');
