@@ -141,9 +141,12 @@ SESSION_SECURE_COOKIE=true
 CACHE_STORE=array
 QUEUE_CONNECTION=sync
 LOG_CHANNEL=stderr
+MYSQL_ATTR_SSL_CA=/app/certs/tidb-ca.pem
 ```
 
 Buat `APP_KEY` satu kali di lingkungan tepercaya dengan `php artisan key:generate --show`, lalu simpan nilainya di Vercel; jangan commit `.env` atau kunci tersebut. Siapkan database MySQL online yang menerima koneksi dari deployment, lalu jalankan `php artisan migrate --force` **satu kali** terhadap database itu sebelum memakai aplikasi. Jangan jalankan migrasi otomatis saat setiap container mulai.
+
+Untuk TiDB Cloud, sertifikat CA publik disimpan di `certs/tidb-ca.pem` pada repo dan dimasukkan ke image Docker. Variabel `MYSQL_ATTR_SSL_CA` menunjuk ke path image tersebut. Jangan simpan password TiDB atau `APP_KEY` di repo.
 
 > **Penyimpanan backup:** fitur backup aplikasi saat ini menulis ke filesystem lokal. Filesystem container Vercel tidak persisten, jadi file backup tidak aman disimpan di sana untuk penggunaan produksi. Siapkan object storage/persistent storage sebelum mengandalkan fitur backup.
 

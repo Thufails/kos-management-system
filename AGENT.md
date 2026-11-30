@@ -48,6 +48,7 @@ Catatan ini merangkum perubahan yang telah dikerjakan pada Kos Griya Adem dan st
 - Menambahkan `Caddyfile` untuk menyajikan folder `public` dan meneruskan rute aplikasi ke Laravel.
 - Menambahkan `vercel.json` agar seluruh request diarahkan ke layanan container Laravel.
 - Menambahkan `.dockerignore` agar `.env`, dependensi lokal, data backup, dan berkas non-runtime tidak ikut ke image.
+- Menambahkan sertifikat CA publik TiDB di `certs/tidb-ca.pem`; Laravel menerima path melalui `MYSQL_ATTR_SSL_CA` dan Docker menyalinnya bersama source.
 - `vercel.json` lolos parse JSON. Docker image belum dibangun karena Docker CLI tidak tersedia di lingkungan kerja.
 - File backup aplikasi masih memakai filesystem lokal; backup tidak persisten pada container serverless dan perlu object storage sebelum diandalkan untuk produksi.
 
