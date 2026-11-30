@@ -1,0 +1,6 @@
+@extends('accounts.guest')
+@section('title','Atur kata sandi baru')
+@section('content')
+<h1>Atur kata sandi baru</h1>
+<form class="entry" method="post" action="/atur-kata-sandi">@csrf<input type="hidden" name="token" value="{{ $token }}"><label>Alamat email<input type="email" name="email" required value="{{ $email }}"></label><label>Kata sandi<input type="password" name="password" required></label><label>Ulangi kata sandi<input type="password" name="password_confirmation" required></label><button>Simpan kata sandi</button></form>
+@endsection

@@ -1,0 +1,19 @@
+@extends('layout')
+@section('title','Cadangan dan pemulihan')
+@section('content')
+<style>
+.bk{display:grid;gap:18px}.bk h1,.bk h2,.bk p{margin:0}.bk .sub,.bk small{color:#566b67}.bk section{padding:20px;border:1px solid #d6e3de;background:white;border-radius:14px;display:grid;gap:14px}.bk h2{font-size:1.18rem}.bk form{display:flex;flex-wrap:wrap;align-items:end;gap:14px}.bk label{display:grid;gap:5px}.bk input,.bk select,.bk button{font:inherit;border:1px solid #bed2c9;border-radius:7px;padding:8px 12px}.bk button{background:#115f4d;color:white;cursor:pointer}.bk table{width:100%;border-collapse:collapse}.bk th,.bk td{text-align:left;padding:10px;border-bottom:1px solid #e5ece7}.bk .bad{color:#a22d23}.bk .scroll{overflow:auto}.bk .confirm{display:block}.bk code{overflow-wrap:anywhere}.bk .pager{display:flex;gap:12px}.bk header{display:grid;gap:6px}
+</style>
+<div class="bk">
+<header><h1>Cadangan & pemulihan</h1><p class="sub">Kelola salinan data operasional kos dan riwayat pencadangan.</p></header>
+@if($backups->first()?->status === 'Gagal')<section role="alert" class="bad">Pencadangan terakhir gagal. Periksa ruang penyimpanan dan log server.</section>@endif
+<section><h2>Cadangan manual</h2><p>Arsip terenkripsi mencakup data pengguna, kamar, penghuni, tagihan, pembayaran, pengaturan, dan aktivitas.</p><small>Lokasi server <code>{{ $directory }}</code></small><form method="post" action="/backup">@csrf<button>Buat cadangan</button></form></section>
+<section><h2>Jadwal otomatis</h2><form method="post" action="/backup/jadwal">@csrf
+<label>Frekuensi<select name="frequency">@foreach(['harian'=>'Harian','mingguan'=>'Mingguan'] as $v=>$label)<option value="{{ $v }}" @selected($options['frequency']===$v)>{{ $label }}</option>@endforeach</select></label>
+<label>Hari untuk jadwal mingguan<select name="weekday">@foreach([1=>'Senin',2=>'Selasa',3=>'Rabu',4=>'Kamis',5=>'Jumat',6=>'Sabtu',7=>'Minggu'] as $v=>$label)<option value="{{ $v }}" @selected($options['weekday']===$v)>{{ $label }}</option>@endforeach</select></label>
+<label>Jam (WIB)<input type="time" required name="time" value="{{ $options['time'] }}"></label><label>Retensi (hari)<input type="number" min="1" max="365" required name="retention" value="{{ $options['retention'] }}"></label><button>Simpan jadwal</button></form><small>Jadwal berjalan saat Laravel Scheduler aktif pada server.</small></section>
+<section><h2>Riwayat cadangan</h2><div class="scroll"><table><thead><tr><th>Waktu</th><th>Arsip</th><th>Ukuran</th><th>Status</th><th>Aksi</th></tr></thead><tbody>@forelse($backups as $item)<tr><td>{{ $item->created_at }}</td><td>{{ $item->filename }}</td><td>{{ number_format($item->size / 1024,1,',','.') }} KB</td><td>{{ $item->status }}</td><td>@if($item->status==='Berhasil')<a href="/backup/{{ $item->id }}/unduh">Unduh</a>@endif</td></tr>@empty<tr><td colspan="5">Belum ada cadangan.</td></tr>@endforelse</tbody></table></div><div class="pager">@if($backups->previousPageUrl())<a href="{{ $backups->previousPageUrl() }}">Sebelumnya</a>@endif @if($backups->nextPageUrl())<a href="{{ $backups->nextPageUrl() }}">Berikutnya</a>@endif</div></section>
+<section><h2>Pulihkan database</h2><p>Pemulihan mengganti data aktif dengan isi arsip. Sistem menyimpan cadangan sebelum perubahan. Setelah berhasil, masuk kembali dengan akun yang tercantum dalam arsip.</p><form method="post" enctype="multipart/form-data" action="/backup/pulihkan">@csrf
+<label>Arsip cadangan<input required type="file" name="archive" accept=".kosbackup"></label><label>Kata sandi saat ini<input type="password" required name="password" autocomplete="current-password"></label><label class="confirm"><input type="checkbox" name="confirm" value="1" required> Saya menyetujui penggantian data aktif.</label><button>Pulihkan database</button></form></section>
+</div>
+@endsection
