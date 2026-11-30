@@ -42,6 +42,15 @@ Catatan ini merangkum perubahan yang telah dikerjakan pada Kos Griya Adem dan st
 - Ditambahkan PRD dan panduan operasional dalam format Word di folder utama proyek.
 - Struktur DOCX divalidasi dengan membaca ulang file; render visual halaman tidak tersedia karena LibreOffice tidak terpasang. Word tidak dibuka.
 
+### Persiapan deployment Vercel
+
+- Menambahkan `Dockerfile` berbasis FrankenPHP/PHP 8.4 dengan ekstensi MySQL dan spreadsheet yang diperlukan aplikasi.
+- Menambahkan `Caddyfile` untuk menyajikan folder `public` dan meneruskan rute aplikasi ke Laravel.
+- Menambahkan `vercel.json` agar seluruh request diarahkan ke layanan container Laravel.
+- Menambahkan `.dockerignore` agar `.env`, dependensi lokal, data backup, dan berkas non-runtime tidak ikut ke image.
+- `vercel.json` lolos parse JSON. Docker image belum dibangun karena Docker CLI tidak tersedia di lingkungan kerja.
+- File backup aplikasi masih memakai filesystem lokal; backup tidak persisten pada container serverless dan perlu object storage sebelum diandalkan untuk produksi.
+
 ## Status verifikasi
 
 - Pada sesi implementasi sebelumnya, sintaks PHP dan kompilasi tampilan Blade telah diperiksa.

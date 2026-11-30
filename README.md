@@ -116,6 +116,37 @@ Buka `http://127.0.0.1:8000/daftar` untuk membuat akun **Pengelola pertama**. Ak
 
 Perintah `php artisan kos:admin` bersifat opsional, hanya untuk instalasi yang membutuhkan akun Super Admin.
 
+## Deploy ke Vercel
+
+Repo ini sudah menyertakan `Dockerfile`, `Caddyfile`, dan `vercel.json` untuk menjalankan Laravel melalui container FrankenPHP. Tidak ada langkah build JavaScript.
+
+Setelah mengimpor repo di Vercel, atur environment variables berikut pada environment yang akan dipakai:
+
+```dotenv
+APP_NAME="Kos Griya Adem"
+APP_ENV=production
+APP_KEY=<buat-sekali-dan-simpan-aman>
+APP_DEBUG=false
+APP_URL=https://<domain-vercel>
+
+DB_CONNECTION=mysql
+DB_HOST=<host-mysql-online>
+DB_PORT=3306
+DB_DATABASE=<nama-database>
+DB_USERNAME=<pengguna-database>
+DB_PASSWORD=<kata-sandi-database>
+
+SESSION_DRIVER=database
+SESSION_SECURE_COOKIE=true
+CACHE_STORE=array
+QUEUE_CONNECTION=sync
+LOG_CHANNEL=stderr
+```
+
+Buat `APP_KEY` satu kali di lingkungan tepercaya dengan `php artisan key:generate --show`, lalu simpan nilainya di Vercel; jangan commit `.env` atau kunci tersebut. Siapkan database MySQL online yang menerima koneksi dari deployment, lalu jalankan `php artisan migrate --force` **satu kali** terhadap database itu sebelum memakai aplikasi. Jangan jalankan migrasi otomatis saat setiap container mulai.
+
+> **Penyimpanan backup:** fitur backup aplikasi saat ini menulis ke filesystem lokal. Filesystem container Vercel tidak persisten, jadi file backup tidak aman disimpan di sana untuk penggunaan produksi. Siapkan object storage/persistent storage sebelum mengandalkan fitur backup.
+
 ## Peran pengguna
 
 | Peran | Ringkasan akses |

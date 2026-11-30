@@ -1,0 +1,15 @@
+.git
+.github
+.vscode
+.idea
+.env
+.env.*
+!.env.example
+node_modules
+vendor
+tests
+docs
+*.docx
+storage/app/private/backups
+storage/logs/*.log
+phpunit.xml
