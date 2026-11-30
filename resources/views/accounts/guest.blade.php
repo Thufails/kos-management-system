@@ -43,14 +43,6 @@
     .brand b {
       color: #f3b27d;
     }
-    .identity h1 {
-      margin: 0;
-      align-self: center;
-      text-align: center;
-      color: #fff;
-      font-size: clamp(25px, 3vw, 36px);
-      line-height: 1.15;
-    }
     .identity small {
       font-size: 15px;
       color: #e7ece4;
@@ -199,7 +191,6 @@
   <div class="shell">
     <aside class="identity">
       <div class="brand">Kos <b>Griya Adem</b></div>
-      <h1>Masuk ke ruang kelola</h1>
       <svg aria-hidden="true" class="art" viewBox="0 0 320 280" fill="none" stroke="#DFE8D9" stroke-width="2">
         <path d="M18 220L160 138l143 82-142 82z" transform="translate(0,-30)" fill="#849b83" />
         <path d="M38 164l112-65 112 64v49l-111 64-113-65z" fill="#46594b" />
