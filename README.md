@@ -138,8 +138,8 @@ Perintah `php artisan kos:admin` bersifat opsional, hanya untuk instalasi yang m
 ## Dokumentasi
 
 - [Dokumen arsitektur dan skema data](docs/ARSITEKTUR.md)
-- [Product Requirements Document (PRD)](docs/PRD_Kos_Griya_Adem.docx)
-- [Panduan operasional](docs/Panduan_Operasional_Kos_Griya_Adem.docx)
+- [Product Requirements Document (PRD)](PRD_Kos_Griya_Adem.docx)
+- [Panduan operasional](Panduan_Operasional_Kos_Griya_Adem.docx)
 - [Log perubahan proyek](AGENT.md)
 
 ## Catatan pengembangan

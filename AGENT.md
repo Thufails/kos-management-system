@@ -39,7 +39,7 @@ Catatan ini merangkum perubahan yang telah dikerjakan pada Kos Griya Adem dan st
 ### Dokumentasi
 
 - README GitHub disusun ulang dengan panduan setup PowerShell dan MySQL, fitur, peran, aturan operasional, serta tautan dokumentasi.
-- Ditambahkan PRD dan panduan operasional dalam format Word di folder `docs`.
+- Ditambahkan PRD dan panduan operasional dalam format Word di folder utama proyek.
 - Struktur DOCX divalidasi dengan membaca ulang file; render visual halaman tidak tersedia karena LibreOffice tidak terpasang. Word tidak dibuka.
 
 ## Status verifikasi
