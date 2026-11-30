@@ -18,15 +18,24 @@ class User extends Authenticatable
 
     protected function casts(): array
     {
-        return ['active' => 'boolean', 'email_verified_at' => 'datetime', 'password' => 'hashed'];
+        return [
+            'active' => 'boolean',
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+        ];
     }
 
     protected static function booted(): void
     {
         static::saved(function (self $user) {
             if ($user->wasRecentlyCreated || $user->wasChanged('role')) {
-                $role = DB::table('roles')->where('name', $user->role ?? 'Viewer')->value('id');
-                DB::table('user_roles')->updateOrInsert(['user_id' => $user->id], ['role_id' => $role]);
+                $role = DB::table('roles')
+                    ->where('name', $user->role ?? 'Viewer')
+                    ->value('id');
+                DB::table('user_roles')->updateOrInsert(
+                    ['user_id' => $user->id],
+                    ['role_id' => $role],
+                );
             }
         });
     }

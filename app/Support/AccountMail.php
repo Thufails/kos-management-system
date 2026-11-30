@@ -10,12 +10,22 @@ class AccountMail
     public static function ready(): bool
     {
         $name = config('mail.default');
-        return !in_array(config("mail.mailers.$name.transport"), [null, 'log', 'array'], true) || app()->runningUnitTests();
+        return !in_array(
+            config("mail.mailers.$name.transport"),
+            [null, 'log', 'array'],
+            true,
+        ) || app()->runningUnitTests();
     }
 
-    public static function deliver(string $email, string $subject, string $text): void
-    {
-        Mail::raw($text, fn ($message) => $message->to($email)->subject($subject));
+    public static function deliver(
+        string $email,
+        string $subject,
+        string $text,
+    ): void {
+        Mail::raw(
+            $text,
+            fn($message) => $message->to($email)->subject($subject),
+        );
     }
 
     public static function useConfiguredHost(): void

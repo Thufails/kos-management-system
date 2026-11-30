@@ -9,7 +9,7 @@ Blade merender halaman di server menggunakan Laravel. Browser mengirim permintaa
 | Aplikasi | app/Http/Controllers | Validasi, pemeriksaan hak akses dan koordinasi transaksi |
 | Logika domain | app/Services | Tarif, tagihan, ledger pembayaran dan pemulihan |
 | Persistensi | database/migrations | MySQL/MariaDB dengan foreign key, indeks unik dan transaksi |
-| Penjadwalan | routes/console.php | Penagihan otomatis dan backup berkala |
+| Operasional berkala | Dashboard dan halaman tagihan | Pengingat tunggakan; penerbitan tagihan dan backup dilakukan manual |
 | File | config/kosbackup.php | Arsip terenkripsi di luar direktori publik |
 | Tes | tests/Feature dan tests/integration | Verifikasi alur HTTP, rekonsiliasi Excel dan pemulihan |
 

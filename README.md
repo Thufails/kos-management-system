@@ -1,4 +1,4 @@
-# Kos Management System
+# Kos Griya Adem
 
 Aplikasi administrasi kos 22 kamar dengan PHP Laravel 12, Blade, MySQL dan ekspor Excel. Nomor 01–02 bertipe AC dengan tarif Rp1.200.000 per bulan. Nomor 03–22 bertipe Non-AC dengan tarif Rp650.000 per bulan. Seluruh kamar mulai kosong. Pengelola pertama membuat akun melalui halaman registrasi.
 
@@ -32,13 +32,7 @@ Buat database MySQL (default `.env.example`: `kos_management`) dan sesuaikan `DB
 
 Satu periode adalah satu bulan kalender. Aplikasi mengenakan satu sewa bulanan penuh per penghuni per periode, termasuk saat penghuni masuk di tengah bulan. Tanggal keluar mengakhiri masa huni pada awal tanggal tersebut. Perpindahan pada bulan yang sama mempertahankan tagihan yang sudah diterbitkan. Jika tagihan belum terbentuk, sistem memilih masa huni pada hari penerbitan atau masa huni yang relevan dalam bulan itu, lalu mengambil tarif efektif dari riwayat. Perubahan pengaturan berlaku untuk penerbitan selanjutnya. Super Admin juga dapat mengubah jatuh tempo satu tagihan di halaman detailnya.
 
-Untuk menjalankan scheduler saat mengembangkan aplikasi, buka terminal kedua.
-
-```sh
-php artisan schedule:work
-```
-
-Scheduler menjalankan pemeriksaan backup setiap menit dan penerbitan tagihan pukul 00.05 WIB. Jadwal awal backup adalah harian pukul 02.00 WIB dengan retensi 30 hari. Frekuensi, hari, jam dan retensi bisa diubah dari aplikasi. Dashboard dan daftar tagihan juga mengejar periode penerbitan yang terlewat. Periksa daftar jadwal dengan `php artisan schedule:list`.
+Tagihan diterbitkan secara manual dari halaman **Tagihan → Terbitkan tagihan**. Dashboard menampilkan notifikasi untuk tagihan yang belum lunas dan sudah melewati jatuh tempo. Cadangan database juga dibuat manual dari **Pengaturan → Kelola backup dan pemulihan**. Scheduler dan cron tidak perlu dijalankan.
 
 ## Hosting PHP dan email
 
@@ -48,13 +42,7 @@ Jalankan `composer install --no-dev --optimize-autoloader`, buat file .env dan d
 
 Konfigurasikan MAIL_MAILER=smtp, MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD, MAIL_FROM_ADDRESS dan MAIL_SCHEME sesuai penyedia. APP_URL digunakan untuk tautan email. Registrasi pengelola pertama tidak memerlukan email. Fitur undangan dan pemulihan kata sandi melalui email memerlukan pengirim yang sudah dikonfigurasi.
 
-Pada server aktifkan cron milik aplikasi. Ganti direktori dan PHP CLI sesuai hosting.
-
-```cron
-* * * * * cd /var/www/kos && /usr/bin/php artisan schedule:run >> storage/logs/scheduler.log 2>&1
-```
-
-KOS_BACKUP_PATH menerima path absolut ke direktori privat. Pada produksi arahkan ke volume cadangan terpisah dari disk database. Default lokal adalah storage/app/private/backups. Konfigurasikan batas upload PHP dan web server jika perlu memulihkan arsip berukuran besar. Aplikasi membatasi arsip hingga 64 MiB. Jaga salinan APP_KEY di tempat aman terpisah. Halaman backup menampilkan kegagalan terakhir dan log server menyimpan detail teknis.
+KOS_BACKUP_PATH menerima path absolut ke direktori privat. Pada produksi arahkan ke volume cadangan terpisah dari disk database. Default lokal adalah storage/app/private/backups. Buat cadangan manual secara berkala sesuai kebutuhan. Konfigurasikan batas upload PHP dan web server jika perlu memulihkan arsip berukuran besar. Aplikasi membatasi arsip hingga 64 MiB. Jaga salinan APP_KEY di tempat aman terpisah.
 
 ## Pengujian dan pengembangan
 

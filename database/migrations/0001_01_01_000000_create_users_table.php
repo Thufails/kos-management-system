@@ -61,17 +61,32 @@ return new class extends Migration {
             $table->timestamps();
         });
         $matrix = [
-            'Super Admin' => ['Lihat operasional', 'Kelola kamar dan penghuni', 'Catat pembayaran', 'Unduh laporan', 'Kelola sistem dan pengguna'],
-            'Pengelola' => ['Lihat operasional', 'Kelola kamar dan penghuni', 'Catat pembayaran', 'Unduh laporan'],
+            'Super Admin' => [
+                'Lihat operasional',
+                'Kelola kamar dan penghuni',
+                'Catat pembayaran',
+                'Unduh laporan',
+                'Kelola sistem dan pengguna',
+            ],
+            'Pengelola' => [
+                'Lihat operasional',
+                'Kelola kamar dan penghuni',
+                'Catat pembayaran',
+                'Unduh laporan',
+            ],
             'Viewer' => ['Lihat operasional'],
         ];
         foreach ($matrix as $name => $permissions) {
             $role = DB::table('roles')->insertGetId(['name' => $name]);
             foreach ($permissions as $permission) {
-                DB::table('permissions')->insertOrIgnore(['name' => $permission]);
+                DB::table('permissions')->insertOrIgnore([
+                    'name' => $permission,
+                ]);
                 DB::table('role_permissions')->insert([
                     'role_id' => $role,
-                    'permission_id' => DB::table('permissions')->where('name', $permission)->value('id'),
+                    'permission_id' => DB::table('permissions')
+                        ->where('name', $permission)
+                        ->value('id'),
                 ]);
             }
         }
@@ -79,7 +94,19 @@ return new class extends Migration {
 
     public function down(): void
     {
-        foreach (['account_invitations', 'sessions', 'password_reset_tokens', 'user_roles', 'users', 'role_permissions', 'permissions', 'roles'] as $table) {
+        foreach (
+            [
+                'account_invitations',
+                'sessions',
+                'password_reset_tokens',
+                'user_roles',
+                'users',
+                'role_permissions',
+                'permissions',
+                'roles',
+            ]
+            as $table
+        ) {
             Schema::dropIfExists($table);
         }
     }

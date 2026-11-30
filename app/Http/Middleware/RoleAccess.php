@@ -15,9 +15,15 @@ class RoleAccess
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
-            return redirect()->route('login')->withErrors(['email' => 'Silakan masuk dengan akun aktif.']);
+            return redirect()
+                ->route('login')
+                ->withErrors(['email' => 'Silakan masuk dengan akun aktif.']);
         }
-        abort_if($roles && !in_array($user->role, $roles, true), 403, 'Anda tidak memiliki izin untuk tindakan ini.');
+        abort_if(
+            $roles && !in_array($user->role, $roles, true),
+            403,
+            'Anda tidak memiliki izin untuk tindakan ini.',
+        );
         return $next($request);
     }
 }
