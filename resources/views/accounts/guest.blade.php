@@ -26,13 +26,40 @@
       font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
     }
     .auth-shell {
+      position: relative;
+      isolation: isolate;
       min-height: 100vh;
       min-height: 100svh;
       display: grid;
       grid-template-columns: minmax(360px, 0.9fr) minmax(520px, 1.1fr);
     }
+    .auth-shell::before {
+      position: absolute;
+      z-index: 0;
+      inset: 0 auto 0 0;
+      width: calc(45vw + clamp(120px, 15vw, 280px));
+      background-image: linear-gradient(180deg, #19251c12 20%, #19251ce8 100%), url('/images/griya-adem-boarding-house.png');
+      background-position: left center;
+      background-size: cover;
+      content: "";
+      pointer-events: none;
+    }
+    .auth-shell::after {
+      position: absolute;
+      z-index: 1;
+      inset: 0 auto 0 max(180px, calc(45vw - 216px));
+      width: clamp(480px, 40vw, 780px);
+      background: linear-gradient(90deg, #f5f6f000 0%, #f5f6f04d 28%, #f5f6f0d9 68%, #f5f6f0 100%);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      content: "";
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 100%);
+    }
     .auth-brand-panel {
       position: relative;
+      z-index: 2;
       display: flex;
       min-height: 100vh;
       flex-direction: column;
@@ -40,9 +67,7 @@
       overflow: hidden;
       padding: clamp(30px, 5vw, 72px);
       color: #fff;
-      background-image: linear-gradient(180deg, #19251c12 20%, #19251ce8 100%), url('/images/griya-adem-boarding-house.png');
-      background-position: center;
-      background-size: cover;
+      background: transparent;
     }
     .auth-brand-panel::before,
     .auth-brand-panel::after {
@@ -88,6 +113,7 @@
       color: #f4bd91;
     }
     .brand-mark svg { width: 29px; height: 29px; }
+    .auth-image-blend { display: none; }
     .brand-name {
       font-size: 21px;
       font-weight: 750;
@@ -139,15 +165,17 @@
     }
     .brand-foot svg { width: 16px; height: 16px; color: #f3b27d; }
     .auth-main {
+      position: relative;
+      z-index: 2;
       display: grid;
       min-height: 100vh;
       min-height: 100svh;
       place-items: center;
       padding: 40px clamp(24px, 6vw, 96px);
       overflow-y: auto;
-      background: #f5f6f0;
+      background: transparent;
     }
-    .auth-card { width: min(100%, 530px); padding: clamp(24px, 3.2vw, 38px); border: 1px solid #e3e8df; border-radius: 28px; background: #ffffffd9; box-shadow: 0 22px 70px #34463816; }
+    .auth-card { position: relative; z-index: 1; width: min(100%, 530px); padding: clamp(24px, 3.2vw, 38px); border: 1px solid #e3e8df; border-radius: 28px; background: #ffffffd9; box-shadow: 0 22px 70px #34463816; }
     .mobile-brand { display: none; }
     .auth-heading { margin-bottom: 30px; }
     .auth-heading .eyebrow { margin-bottom: 10px; color: #718072; }
@@ -242,10 +270,12 @@
     }
     @media (max-width: 820px) {
       .auth-shell { display: block; }
-      .auth-brand-panel { display: flex; min-height: 235px; height: 28vh; padding: 22px; background-position: center 56%; }
+      .auth-shell::before, .auth-shell::after { display: none; }
+      .auth-brand-panel { display: flex; min-height: 235px; height: 28vh; padding: 22px; background-image: linear-gradient(180deg, #19251c12 20%, #19251ce8 100%), url('/images/griya-adem-boarding-house.png'); background-position: center 56%; background-size: cover; }
       .auth-brand-panel::before, .auth-brand-panel::after, .auth-brand-panel .brand-copy, .auth-brand-panel .brand-foot { display: none; }
       .auth-brand-panel .brand-lockup { align-self: flex-start; }
-      .auth-main { min-height: 72vh; padding: 24px 22px; }
+      .auth-image-blend { position: absolute; z-index: 0; right: 0; bottom: 0; left: 0; display: block; height: 68px; background: linear-gradient(180deg, #f5f6f000 0%, #f5f6f0 100%); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); pointer-events: none; }
+      .auth-main { min-height: 72vh; padding: 24px 22px; background: #f5f6f0; }
       .mobile-brand { display: none; }
     }
     @media (max-width: 480px) {
@@ -263,6 +293,7 @@
 <body>
   <div class="auth-shell">
     <aside class="auth-brand-panel" aria-label="Kos Griya Adem">
+      <span class="auth-image-blend" aria-hidden="true"></span>
       <a class="brand-lockup" href="/login" aria-label="Kos Griya Adem">
         <span class="brand-mark">
           <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
