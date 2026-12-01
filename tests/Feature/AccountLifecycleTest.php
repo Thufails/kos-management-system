@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
-use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
 class AccountLifecycleTest extends TestCase
@@ -35,28 +34,15 @@ class AccountLifecycleTest extends TestCase
             '/daftar',
             $password + ['name' => 'Uji', 'email' => 'uji@example.test'],
         )->assertSessionHasNoErrors()->assertRedirect('/login');
-        $pending = User::whereEmail('uji@example.test')->firstOrFail();
-        $this->assertSame('Viewer', $pending->role);
-        $this->assertFalse($pending->active);
+        $registered = User::whereEmail('uji@example.test')->firstOrFail();
+        $this->assertSame('Pengelola', $registered->role);
+        $this->assertTrue($registered->active);
         $this->get('/daftar')->assertOk();
         $this->post('/login', [
-            'email' => $pending->email,
+            'email' => $registered->email,
             'password' => $password['password'],
-        ])->assertSessionHasErrors('email');
-        $verify = URL::temporarySignedRoute(
-            'accounts.verify',
-            now()->addHour(),
-            ['id' => $pending->id, 'hash' => sha1($pending->email)],
-        );
-        $this->get($verify)->assertOk();
-        $this->post($verify, $password)->assertSessionHasNoErrors();
-        $this->actingAs($admin)
-            ->post('/pengguna/' . $pending->id, [
-                'name' => 'Uji',
-                'active' => 1,
-                'role' => 'Pengelola',
-            ])
-            ->assertRedirect();
+        ])->assertRedirect('/');
+        $this->post('/logout');
         $this->post('/pengguna/undang', [
             'email' => 'diundang@example.test',
             'role' => 'Viewer',

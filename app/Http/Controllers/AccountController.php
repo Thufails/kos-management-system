@@ -78,20 +78,20 @@ class AccountController
         $this->normalizeEmail($request);
         $data = $request->validate([
             'name' => 'required|string|max:120',
-            'email' => 'required|email|max:254',
+            'email' => 'required|email|max:254|unique:users,email',
             'password' => 'required|string|min:8|max:72|confirmed',
         ]);
         $user = DB::transaction(function () use ($data) {
             $user = (new User())->forceFill(
                 $data + [
-                    'role' => 'Viewer',
-                    'active' => false,
+                    'role' => 'Pengelola',
+                    'active' => true,
                 ],
             );
             $user->save();
             AccountAudit::write(
                 $user->id,
-                "Mendaftar akun Viewer menunggu persetujuan #{$user->id}.",
+                "Mendaftar akun Pengelola aktif #{$user->id}.",
             );
 
             return $user;
@@ -99,7 +99,7 @@ class AccountController
 
         return redirect('/login')->with(
             'status',
-            'Akun berhasil dibuat. Silakan masuk setelah Super Admin mengaktifkan akun Anda.',
+            'Akun berhasil dibuat. Silakan masuk dan mulai kelola kos.',
         );
     }
 

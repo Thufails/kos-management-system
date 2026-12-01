@@ -4,9 +4,9 @@
   <header class="auth-heading">
     <div class="eyebrow">Mulai kelola kos</div>
     <h1>Buat akun</h1>
-    <p>Daftar untuk menggunakan Kos Griya Adem. Akun baru dapat digunakan setelah disetujui Super Admin.</p>
+    <p>Daftar untuk mulai mengelola Kos Griya Adem. Akun langsung aktif setelah dibuat.</p>
   </header>
-  <form class="auth-form" method="post" action="{{ route('register.store') }}">
+  <form class="auth-form" method="post" action="{{ route('register.store', absolute: false) }}">
     @csrf
     <label for="register-name">Nama lengkap</label>
     <input id="register-name" type="text" name="name" autocomplete="name" maxlength="120" required value="{{ old('name') }}" />
