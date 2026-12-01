@@ -1,9 +1,8 @@
 @extends ('accounts.guest')
 @section ('title','Terima undangan')
 @section ('content')
-  <h1>Terima undangan</h1>
-  <p>{{ $invitation->email }} · {{ $invitation->role }}</p>
-  <form class="entry" method="post" action="{{ url()->current() }}">
+  <header class="auth-heading"><div class="eyebrow">Akun pengelola</div><h1>Terima undangan</h1><p>{{ $invitation->email }} · {{ $invitation->role }}</p></header>
+  <form class="auth-form" method="post" action="{{ url()->current() }}">
     @csrf
     <label
       >Nama lengkap<input

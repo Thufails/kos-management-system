@@ -64,7 +64,7 @@ class TenantController extends Controller
         $rows = $query
             ->orderBy($sort, $request->input('dir') === 'desc' ? 'desc' : 'asc')
             ->orderBy('t.id')
-            ->simplePaginate(15)
+            ->paginate(15)
             ->withQueryString();
         return view('occupancy.tenants', compact('rows'));
     }

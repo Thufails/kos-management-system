@@ -57,7 +57,12 @@ class AccountController
             'email' => 'required|email|max:254',
             'password' => 'required|string',
         ]);
-        if (!Auth::attempt($data + ['active' => true])) {
+        if (
+            !Auth::attempt(
+                $data + ['active' => true],
+                $request->boolean('remember'),
+            )
+        ) {
             throw ValidationException::withMessages([
                 'email' =>
                     'Email atau kata sandi tidak sesuai, atau akun belum aktif.',

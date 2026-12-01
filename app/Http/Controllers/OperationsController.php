@@ -97,7 +97,7 @@ class OperationsController extends Controller
         }
         $logs = $query
             ->orderBy('a.id', $request->input('sort', 'desc'))
-            ->simplePaginate(15)
+            ->paginate(15)
             ->withQueryString();
         return view('activity', compact('logs'));
     }
@@ -111,7 +111,7 @@ class OperationsController extends Controller
             ->orderBy('r.number')
             ->orderBy('h.effective_date')
             ->orderBy('h.id')
-            ->simplePaginate(15);
+            ->paginate(15);
         return view('settings', compact('settings', 'rates'));
     }
 

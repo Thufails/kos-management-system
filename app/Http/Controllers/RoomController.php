@@ -47,7 +47,7 @@ class RoomController extends Controller
                 $request->input('dir') === 'desc' ? 'desc' : 'asc',
             )
             ->orderBy('r.id')
-            ->simplePaginate(15)
+            ->paginate(15)
             ->withQueryString();
         return view('occupancy.rooms', compact('rows'));
     }

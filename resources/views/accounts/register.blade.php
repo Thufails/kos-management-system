@@ -1,9 +1,12 @@
 @extends ('accounts.guest')
 @section ('title','Buat akun pengelola')
 @section ('content')
-  <h1>Buat akun pengelola</h1>
-  <p>Buat akun pengelola pertama untuk mulai menggunakan aplikasi. Akun langsung aktif setelah dibuat.</p>
-  <form class="entry" method="post" action="/daftar">
+  <header class="auth-heading">
+    <div class="eyebrow">Mulai kelola kos</div>
+    <h1>Buat akun pengelola</h1>
+    <p>Buat akun pertama untuk mulai menggunakan aplikasi. Akun langsung aktif setelah dibuat.</p>
+  </header>
+  <form class="auth-form" method="post" action="/daftar">
     @csrf
     <label
       >Nama lengkap<input
@@ -25,5 +28,5 @@
         required /></label
     ><button>Buat akun dan masuk</button>
   </form>
-  <div class="links"><a href="/login">Kembali ke halaman masuk</a></div>
+  <div class="auth-links"><a href="/login">Kembali ke halaman masuk</a></div>
 @endsection
