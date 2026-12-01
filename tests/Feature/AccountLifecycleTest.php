@@ -30,11 +30,15 @@ class AccountLifecycleTest extends TestCase
             'password' => 'contoh-akun-123',
             'password_confirmation' => 'contoh-akun-123',
         ];
+        $this->get('/daftar')->assertOk();
         $this->post(
             '/daftar',
             $password + ['name' => 'Uji', 'email' => 'uji@example.test'],
-        )->assertSessionHasNoErrors();
+        )->assertSessionHasNoErrors()->assertRedirect('/login');
         $pending = User::whereEmail('uji@example.test')->firstOrFail();
+        $this->assertSame('Viewer', $pending->role);
+        $this->assertFalse($pending->active);
+        $this->get('/daftar')->assertOk();
         $this->post('/login', [
             'email' => $pending->email,
             'password' => $password['password'],

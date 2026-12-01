@@ -9,8 +9,8 @@ Route::middleware('guest')
     ->group(function () {
         Route::get('/login', 'loginForm')->name('login');
         Route::post('/login', 'login')->middleware('throttle:8,1,login');
-        Route::get('/daftar', 'registerForm');
-        Route::post('/daftar', 'register')->middleware('throttle:5,10,daftar');
+        Route::get('/daftar', 'registerForm')->name('register');
+        Route::post('/daftar', 'register')->middleware('throttle:5,10,daftar')->name('register.store');
         Route::get('/lupa-kata-sandi', 'forgotForm')->name('password.request');
         Route::post('/lupa-kata-sandi', 'forgot')
             ->middleware('throttle:4,5,lupa-kata-sandi')

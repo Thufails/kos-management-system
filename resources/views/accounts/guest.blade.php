@@ -176,6 +176,7 @@
       background: transparent;
     }
     .auth-card { position: relative; z-index: 1; width: min(100%, 530px); padding: clamp(24px, 3.2vw, 38px); border: 1px solid #e3e8df; border-radius: 28px; background: #ffffffd9; box-shadow: 0 22px 70px #34463816; }
+    .auth-card:has(#register-name) { margin-block: auto; }
     .mobile-brand { display: none; }
     .auth-heading { margin-bottom: 30px; }
     .auth-heading .eyebrow { margin-bottom: 10px; color: #718072; }
@@ -252,11 +253,14 @@
     .remember-option input { width: 17px; height: 17px; min-height: 17px !important; margin: 0; padding: 0; accent-color: var(--sage); }
     .auth-links {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px 20px;
-      margin-top: 20px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 24px;
       font-size: 14px;
     }
+    .auth-links span { color: var(--muted); }
     .auth-links a { color: #46594b; text-underline-offset: 3px; }
     .auth-links a:hover { color: #b96635; }
     .auth-divider { height: 1px; margin: 25px 0 17px; background: var(--line); }
@@ -271,19 +275,29 @@
     @media (max-width: 820px) {
       .auth-shell { display: block; }
       .auth-shell::before, .auth-shell::after { display: none; }
-      .auth-brand-panel { display: flex; min-height: 235px; height: 28vh; padding: 22px; background-image: linear-gradient(180deg, #19251c12 20%, #19251ce8 100%), url('/images/griya-adem-boarding-house.png'); background-position: center 56%; background-size: cover; }
+      .auth-brand-panel { display: flex; min-height: 190px; max-height: 220px; height: 24vh; padding: 22px; background-image: linear-gradient(180deg, #19251c12 20%, #19251c66 75%, #f5f6f0 100%), url('/images/griya-adem-boarding-house.png'); background-position: center 56%; background-size: cover; }
       .auth-brand-panel::before, .auth-brand-panel::after, .auth-brand-panel .brand-copy, .auth-brand-panel .brand-foot { display: none; }
       .auth-brand-panel .brand-lockup { align-self: flex-start; }
-      .auth-image-blend { position: absolute; z-index: 0; right: 0; bottom: 0; left: 0; display: block; height: 68px; background: linear-gradient(180deg, #f5f6f000 0%, #f5f6f0 100%); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); pointer-events: none; }
-      .auth-main { min-height: 72vh; padding: 24px 22px; background: #f5f6f0; }
+      .auth-image-blend { position: absolute; z-index: 0; right: 0; bottom: 0; left: 0; display: block; height: 54px; background: linear-gradient(180deg, #f5f6f000 0%, #f5f6f055 45%, #f5f6f0 100%); pointer-events: none; }
+      .auth-main { position: relative; min-height: auto; place-items: start center; padding: 8px 22px 28px; background: #f5f6f0; }
+      .auth-main:has(#register-name) { padding-top: 4px; }
+      .auth-card:has(#register-name) { padding-block: 22px; }
+      .auth-card:has(#register-name) .auth-heading { margin-bottom: 16px; }
+      .auth-card:has(#register-name) .auth-heading p { margin-top: 8px; }
+      .auth-card:has(#register-name) .auth-form { gap: 7px; }
+      .auth-card:has(#register-name) .auth-form input { min-height: 44px; padding-block: 8px; }
+      .auth-card:has(#register-name) .auth-links { margin-top: 16px; }
       .mobile-brand { display: none; }
     }
     @media (max-width: 480px) {
-      .auth-main { padding: 20px 14px; }
+      .auth-main { padding: 12px 14px 24px; }
       .auth-card { padding: 25px 20px; border-radius: 22px; }
       .auth-heading { margin-bottom: 24px; }
       .auth-heading h1 { font-size: 34px; }
       .auth-form { gap: 15px; }
+      .auth-card:has(#register-name) { padding: 20px 18px; }
+      .auth-card:has(#register-name) .auth-heading h1 { font-size: 30px; }
+      .auth-card:has(#register-name) .auth-form { gap: 6px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -349,6 +363,10 @@
         @endif
         @yield ('content')
         @if (request()->is('login'))
+        <div class="auth-links">
+          <span>Belum punya akun?</span>
+          <a href="{{ route('register') }}">Buat akun</a>
+        </div>
         <div class="auth-divider"></div>
         <div class="secure-note">
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 16 5v4.2c0 4-2.5 6.8-6 8.3-3.5-1.5-6-4.3-6-8.3V5l6-2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /><path d="m7.5 9.8 1.7 1.7 3.5-3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>

@@ -18,19 +18,10 @@ class AccountController
 {
     public function loginForm()
     {
-        return view('accounts.login', [
-            'canRegister' => !User::query()->exists(),
-        ]);
+        return view('accounts.login');
     }
     public function registerForm()
     {
-        if (User::query()->exists()) {
-            return redirect('/login')->with(
-                'status',
-                'Pendaftaran pengelola pertama sudah selesai. Silakan masuk.',
-            );
-        }
-
         return view('accounts.register');
     }
     public function forgotForm()
@@ -91,42 +82,25 @@ class AccountController
             'password' => 'required|string|min:8|max:72|confirmed',
         ]);
         $user = DB::transaction(function () use ($data) {
-            // Serialize first-account setup so two simultaneous registrations cannot both pass.
-            DB::table('roles')
-                ->where('name', 'Pengelola')
-                ->lockForUpdate()
-                ->first();
-            if (User::query()->exists()) {
-                throw ValidationException::withMessages([
-                    'email' =>
-                        'Akun pengelola pertama sudah dibuat. Silakan masuk.',
-                ]);
-            }
-
             $user = (new User())->forceFill(
                 $data + [
-                    'role' => 'Pengelola',
-                    'active' => true,
-                    'email_verified_at' => now(),
+                    'role' => 'Viewer',
+                    'active' => false,
                 ],
             );
             $user->save();
             AccountAudit::write(
                 $user->id,
-                "Membuat akun pengelola pertama #{$user->id}.",
+                "Mendaftar akun Viewer menunggu persetujuan #{$user->id}.",
             );
 
             return $user;
         }, 3);
 
-        Auth::login($user);
-        $request->session()->regenerate();
-        AccountAudit::write(
-            $user->id,
-            'Masuk setelah membuat akun pengelola pertama.',
+        return redirect('/login')->with(
+            'status',
+            'Akun berhasil dibuat. Silakan masuk setelah Super Admin mengaktifkan akun Anda.',
         );
-
-        return redirect('/');
     }
 
     public function verify(Request $request, int $id, string $hash)

@@ -62,11 +62,6 @@
     </div>
     <button>Masuk</button>
   </form>
-  <div class="auth-links">
-    @if ($canRegister)
-      <a href="/daftar">Buat akun pengelola pertama</a>
-    @endif
-  </div>
   <script>
     document.querySelectorAll('[data-password-toggle]').forEach((button) => {
       button.addEventListener('click', () => {
