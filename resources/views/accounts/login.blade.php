@@ -8,7 +8,6 @@
       </span>
       <span><span class="brand-name" style="display:block">Kos Griya Adem</span><small style="font-size:10px;letter-spacing:2px;color:#68796a">MANAGEMENT SYSTEM</small></span>
     </div>
-    <div class="eyebrow">Selamat datang kembali</div>
     <h1>Selamat Datang Kembali</h1>
     <p>Masuk ke ruang pengelolaan Kos Griya Adem.</p>
   </header>
