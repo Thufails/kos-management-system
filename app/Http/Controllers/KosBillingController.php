@@ -93,7 +93,7 @@ class KosBillingController
                 $r->input('dir') === 'desc' ? 'desc' : 'asc',
             )
             ->orderBy('i.id')
-            ->paginate(15)
+            ->simplePaginate(15)
             ->withQueryString();
         return view(
             'billing.index',

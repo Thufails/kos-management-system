@@ -160,7 +160,9 @@ class BillingService
 
     public function bills()
     {
+        $invoiceIds = DB::table('invoices')->select('id');
         $totals = DB::table('payments')
+            ->whereIn('invoice_id', $invoiceIds)
             ->groupBy('invoice_id')
             ->selectRaw(
                 'invoice_id, SUM(amount) as paid, MAX(paid_at) as last_payment',

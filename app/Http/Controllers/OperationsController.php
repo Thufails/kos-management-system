@@ -16,7 +16,11 @@ class OperationsController extends Controller
         $month = CarbonImmutable::createFromFormat('!Y-m', $period);
         $rooms = DB::table('rooms')->orderBy('number')->get();
         $activeCount = DB::table('tenants')->whereNull('end_date')->count();
+        $periodInvoices = DB::table('invoices')
+            ->where('period', $period)
+            ->select('id');
         $totals = DB::table('payments')
+            ->whereIn('invoice_id', $periodInvoices)
             ->selectRaw('invoice_id, SUM(amount) as paid')
             ->groupBy('invoice_id');
         $bills = DB::table('invoices as i')
@@ -32,7 +36,7 @@ class OperationsController extends Controller
         $payments = (clone $ledger)
             ->where('p.paid_at', '>=', $month->toDateString())
             ->where('p.paid_at', '<', $month->addMonth()->toDateString())
-            ->select('p.*', 'i.room_type', 't.name')
+            ->select('p.amount', 'p.paid_at', 'i.room_type', 't.name')
             ->orderByDesc('p.id')
             ->get();
         $incomeTypes = $payments
@@ -93,7 +97,7 @@ class OperationsController extends Controller
         }
         $logs = $query
             ->orderBy('a.id', $request->input('sort', 'desc'))
-            ->paginate(15)
+            ->simplePaginate(15)
             ->withQueryString();
         return view('activity', compact('logs'));
     }
@@ -107,7 +111,7 @@ class OperationsController extends Controller
             ->orderBy('r.number')
             ->orderBy('h.effective_date')
             ->orderBy('h.id')
-            ->paginate(15);
+            ->simplePaginate(15);
         return view('settings', compact('settings', 'rates'));
     }
 
